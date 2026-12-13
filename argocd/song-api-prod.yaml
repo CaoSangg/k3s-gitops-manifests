@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: song-api-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:CaoSangg/k3s-gitops-manifests.git
+    targetRevision: main
+    path: apps/song-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: song-management
+  # Day 1 uses manual full sync only. Enable after ownership and diff review.
+  # syncPolicy:
+  #   automated:
+  #     prune: true
+  #     selfHeal: true

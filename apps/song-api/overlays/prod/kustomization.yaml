@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: song-management
+resources:
+  - namespace.yaml
+  - ../../base
+commonAnnotations:
+  song-management.dev/source-sha: "72b0ffd1b33cc1b074ece3cc8fa4210ad7cb44ad"
+images:
+  - name: song-api
+    newName: hub.54.156.15.26.nip.io/lab/song-management
+    digest: sha256:cdb942e51c8e2aa6504035306078adcb5b34060c9ca5f3a848f9d1dd6a5cf5e7
+configMapGenerator:
+  - name: rds-ca
+    files:
+      - ca-bundle.pem=certs/ca-bundle.pem
+    options:
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"
+patches:
+  - target:
+      kind: Ingress
+      name: song-api
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: app.13.219.24.19.nip.io
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: app.13.219.24.19.nip.io
