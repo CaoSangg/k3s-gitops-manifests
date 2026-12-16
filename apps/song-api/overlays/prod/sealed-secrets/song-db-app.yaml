@@ -1,0 +1,16 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: song-db-app
+  namespace: song-management
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  encryptedData:
+    DATABASE_URL: AgAcUOtAJCxVk7lvzEsUFiN3WXd8hGojzyfEY8xFEG0WEDCEPxuQs0dsfCjiLUlYVupFpN1AyN3ZdnDDEEMfE/4yN8YtIUYaYi/mlTy9svK4q0lDWh8rPvgpcTsOe4HMIHZwmIAYoDF8ogCavYqSEb6bH0a43WoAcwCnu1pa8KUXTAAhj1uKIHr6jorUbANYeVimBSNe2YL5u+nb329Ym5th+MBHdhaZ82+1X2+QA3wBYC0jMGEoCv4cvsxSZgUXT+Gm8o36zbp4rUTW2g6YsaasbysrxJPXnTsHBIa0Ne1Y0XLyYqIbAomL0ZrlBEiIgU3URknz3FVQROZ6WnBSuIG4QBimckpRddMFIUMPleKRnodMF4MUtvmAv12qttZQ3TKMkOy9wfmCXH8JEpNfca4e2xhhTXuGhKB0clvU0hvvKhVkyBGF7sqQvpupjWKon71S0IAJHTnAUvIAJ5lNoZyDPQoqm+R3uzkJOIhvZ5WCySvh6wtMg4+e9jG4ont7zF2J3pJmD2t6ohg6nKEuS2HKHPrnDZpPtzdwE7nghExGsfIkioQgh7deZsx1tdG5mAyiJUZtNWBvWIgk+IVG5+8vUeUQopEDAgsH7Wy8xf4JiMD88ut1EgYZ8zMRqgMYK0DcAYNjuaQBqWEtOmCzp07cALy2FIdrq6HXGRzfBZewAsldYLLEjcQZgfoAOI1SwafxKzZNMPhoxkB+MwzC9kaOFu/h6+pj6Ch7TLtZnK7E5CgYhP/b5HoWp9OhXklvqugX54YoRPkeP5BvSs+jgLRVaz0mV9QMTvzpB9BblsbUujVihCEa/gdJwu3PUN1+4THbWiMT0JWJiqqxnmSCBQo0vJN9gY3in3TzBCh/GKKp3PyjOJlOZtfOp5aq6Ko5V7FESBRysdOT08c9f5GH/HpF3rLRTwc=
+  template:
+    metadata:
+      name: song-db-app
+      namespace: song-management
+    type: Opaque

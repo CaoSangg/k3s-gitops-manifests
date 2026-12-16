@@ -4,6 +4,10 @@ namespace: song-management
 resources:
   - namespace.yaml
   - ../../base
+  - sealed-secrets/song-db-migrator.yaml
+  - sealed-secrets/song-db-app.yaml
+  - sealed-secrets/harbor-pull.yaml
+  - sealed-secrets/song-api-tls.yaml
 commonAnnotations:
   song-management.dev/source-sha: "72b0ffd1b33cc1b074ece3cc8fa4210ad7cb44ad"
 images:

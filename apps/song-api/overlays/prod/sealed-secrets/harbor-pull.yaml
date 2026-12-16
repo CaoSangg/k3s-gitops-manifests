@@ -1,0 +1,16 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: harbor-pull
+  namespace: song-management
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  encryptedData:
+    .dockerconfigjson: AgDD+2ZNGgr4EjbzUswr2QDXfUQqV5ZgEr7V9eqB2AE+HI/0v6A+7yIbi+uNem9zSIktQyElFy3yr60Xt0vzsJ8wZ4dvKn5YOXGzynhlhUdvRusMbRVYxcb7C1lOZDNnTMdA1aFFpMY2PZQIA1WeBdhiQi8dVPoRXOQXmuTMDnFOY68t1nDOupOlBRkvO8pTL1DYpOcXuGTzUD3kbbJkY4CldEPe8wBIEth7Ca44iRLF56RZgfbO9sRLQr9JXs4mTzZ8I0SC9exoCZq5NZ2uUjxyg+iRQKItVqRo3Jo3CKxu4n/j+VQpWO5V9qgHUKwqgiubKMS1yTZTIyFdzUBWX4wJCOiH/k2AEZHqo0kWImU/eXIyAeUmBINlCVzuYggtydRioQnjMyqUO4uwSNB4Foq1EVV4hGar/73LtkVdmDbaTe4Y2S4+0v4C6GcgEuOeoXQEMhgNtnFjfZlQ5hJtXvsBgNwBfbOrWc3ZSvvVSvRHsn+Z0DRmCxlfozR0eCL5+pwk9thdPNEFPk3mMLGRaALzKESIj4FY93XZRoftJhZaQ5pZqUBUcp7JbDcVntC6PxbSmhc9fA6yK+3IfQAu+lP9WWsDBnwHrYXxeE6KtpbjkmZNQqEZLzW170Gomdd6LwoyJdC9Dwc9pS5b7UMd7cwvFE4vxKVEZ5VTzZjEDxQzAENqsXozNUsEFkk+g53tmXIpQsQp6v6XihxdpcRtAmVSelbrLxQ+yh3ChABXfr5oliFBOxYg6W/l9viZd1zyQmF6HhNnvIzZ/YxR5G4CB/p4VW4F8yOBJ9bEcESyilwlQ1habpqjVNdC7EEGQUOy3CfA6pB1pIbQQElk+USzsuQ0UIpmrWqrVSoeIr2THYwPbA0XuoOeZ30OGLrg/Ram4IWS7Q9CyhaM6hujVr3RMna3dwfQIkPfY/mk2NIBEScA3G6bDZ5wGmFQowlE+uXOtEXWC4wQFqevfhB4g+l5b/71fhkthLXLGqMtS0VHFFDxRy/F5rLqoSQUL/PudIz6xGbJUsQ/
+  template:
+    metadata:
+      name: harbor-pull
+      namespace: song-management
+    type: kubernetes.io/dockerconfigjson

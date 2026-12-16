@@ -1,0 +1,16 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: song-db-migrator
+  namespace: song-management
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  encryptedData:
+    DATABASE_URL: AgBX7Q78DZQdlcMDE9fzMsVJAfzIH05OkUgP6D06QO8BWrIfq2TLT499lrMZlXL8pWiGdlvxvLUoynNUsqj+70A4rmRUOiqSSnBSpzSRO1uusO/s52alPHlrDDgqCRdF/mdgrhc41RXciLCDBqfKw48+NL1g/bjdysqtL5azVR1b0nCR4sMf9aFzrvvHYwC4TN+T2Hply961u6A6sDcDWk8PzIknhfIkyK33LEAP+Lrdq9TeoKlpzTQ9RIyjNE0UU53csrSPhhhz+N3TCu9FbzSbK1ddYVpmF9UjINGMqescG3QYn1qi57v790L2mESd41ZXOtyyefbvSEUau7gJCMiKjBQsQjMPjuvdcfDUTTwr9Sjph/LvjZd04SBy0nszoV3cLMLb2Yy4zUrrfERfZz5YAJ5cH6cmjTetWCbJE0U63q5f1t534KFLOIB5/zgUjExan5wIlvSj3Cn6I4tmuKDCytPOngVsFdpSfz+VlFMKpHQek8wnudBOMgBEltrHvW0wiqdP1ipMv2KSny34zxgOhf5yV7P1HihG1A9vlKfwu5WMtmP0fR1h1bQ7BnCfg9k6lwq0SIpjTUcrd5bezA4nAWBP91/4KOWzDUTkwUbyXcZBOr3TuNVdbuXfyo7rw7tl/JFZG3TDqJU7M/lYNj6+pj2nSJ/X77OD5UGWDpx/0ArkpsFP/u1Uf76TjVYnwjJUmDpzFcMUoHK/t1ai04wTkriUbQ2UpAYwv2DdhNoOe2CAPBnwyU96u5BEo5S46JZJX0xcU6sSqc+XIMw+iLnKWEBZTVqPWvwo32c05FCJsuez/eMD9fsKTJ2cuE7uRbi5jDVMxfOpW8PL91L9kSK9FSCgDxBYaLE4iDgHM6d+zm5o/sO6k+Db7YurjtEiK5qGcTN/ZonrLnlGwWZDvk9rxV+msyJP/doxGg==
+  template:
+    metadata:
+      name: song-db-migrator
+      namespace: song-management
+    type: Opaque
