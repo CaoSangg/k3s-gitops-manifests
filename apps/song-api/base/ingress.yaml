@@ -13,7 +13,21 @@ spec:
     - host: song-api.invalid
       http:
         paths:
-          - path: /
+          - path: /songs
+            pathType: Prefix
+            backend:
+              service:
+                name: song-api
+                port:
+                  name: http
+          - path: /health
+            pathType: Prefix
+            backend:
+              service:
+                name: song-api
+                port:
+                  name: http
+          - path: /ping
             pathType: Prefix
             backend:
               service:

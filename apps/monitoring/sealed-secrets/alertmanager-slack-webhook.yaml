@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: alertmanager-slack-webhook
+  namespace: monitoring
+spec:
+  encryptedData:
+    slack-webhook-url: AgBSMqCYiZGxD8vZrIHjRenzmTKy2WIO89cxbQ/w/iJB7AB0PfZXNC8+kjGOXXllmf0n/lLJxJ06urOnFJzORRa8bbJru8oBHhgoNgzx6b7oGXH7VoRkMfGFvp3UyiPdggWez4Bp0skhKBMLgXT5lczT3933lB6CLJlDkaQVVTyt6q0iuoBRl3HzkZh0QB/jbPn195d4TDo2UPJiMrDMoACFkqLwAW02L6zy0RomTEBsjUWwqvyIaGTbocwNnSl46/BXUkbL1/NoRwim2yc5ErI6l1yURyCZHiBBjKwZzAmpTMHFwukLi3TRU8IjQzvMHIG4bbVPA5rcsUrQY8fCIuBKJJuDbD2TfSLrPsUfj8uLPjLny8Kf2B0Sby7UfJB5JwJ1/PzvbkCPuOGe9pt5Y0jPQdlHEJtarP9jhn5lQ6DMOdfyeNq9qlyGi6vRtseoJLliOLrgwRJMq8zvr3b+RNwBZbxfv8w3YT8/HCJr9A2to+IB/l+kvrAstcCj1E7Ir+O5zvFnyHx2MMmW8QY7fooRtsUK6ZpzKCnuhgPzIF/cv7dr4fl/TIFPiUhEydn6mSpZJLR7ShkktOezpY8PXcTlEXeNn16n457ecTMZTl5n5m7VPLMFEBksEiLOMN8w8K2ToVbXE/rZO846pEj59lvYi8YNfw+8KZ0E5ucj5YJaHUlOKlb31EVtK3escixG+Hlufv2/70qwIUOx6Y3vku0p4GVnGv7sMwGUJImqd575lIFlk+rKp4YFp/sFHCLZNriaRWVSNqSA2ezR/Z5Ouum0fxO8UwtY0pH3CAgULL5xIdk=
+  template:
+    metadata:
+      name: alertmanager-slack-webhook
+      namespace: monitoring
+    type: Opaque
