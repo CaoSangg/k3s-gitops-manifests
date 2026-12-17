@@ -2,33 +2,33 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: song-management
 resources:
-  - namespace.yaml
-  - ../../base
-  - sealed-secrets/song-db-migrator.yaml
-  - sealed-secrets/song-db-app.yaml
-  - sealed-secrets/harbor-pull.yaml
-  - sealed-secrets/song-api-tls.yaml
+- namespace.yaml
+- ../../base
+- sealed-secrets/song-db-migrator.yaml
+- sealed-secrets/song-db-app.yaml
+- sealed-secrets/harbor-pull.yaml
+- sealed-secrets/song-api-tls.yaml
 commonAnnotations:
-  song-management.dev/source-sha: "72b0ffd1b33cc1b074ece3cc8fa4210ad7cb44ad"
+  song-management.dev/source-sha: "1daf4ea3e39d17b103aef6d4290ed5881c33f121"
 images:
-  - name: song-api
-    newName: hub.54.156.15.26.nip.io/lab/song-management
-    digest: sha256:cdb942e51c8e2aa6504035306078adcb5b34060c9ca5f3a848f9d1dd6a5cf5e7
+- digest: sha256:3011ad0adbbed5dad6b30890ecccc98caded82be6b99ba4de9af956695b88f9b
+  name: song-api
+  newName: hub.54.156.15.26.nip.io/lab/song-management
 configMapGenerator:
-  - name: rds-ca
-    files:
-      - ca-bundle.pem=certs/ca-bundle.pem
-    options:
-      annotations:
-        argocd.argoproj.io/sync-wave: "0"
+- files:
+  - ca-bundle.pem=certs/ca-bundle.pem
+  name: rds-ca
+  options:
+    annotations:
+      argocd.argoproj.io/sync-wave: "0"
 patches:
-  - target:
-      kind: Ingress
-      name: song-api
-    patch: |-
-      - op: replace
-        path: /spec/rules/0/host
-        value: app.13.219.24.19.nip.io
-      - op: replace
-        path: /spec/tls/0/hosts/0
-        value: app.13.219.24.19.nip.io
+- patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: app.13.219.24.19.nip.io
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: app.13.219.24.19.nip.io
+  target:
+    kind: Ingress
+    name: song-api
