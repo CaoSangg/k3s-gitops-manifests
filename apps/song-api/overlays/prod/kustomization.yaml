@@ -9,9 +9,9 @@ resources:
 - sealed-secrets/harbor-pull.yaml
 - sealed-secrets/song-api-tls.yaml
 commonAnnotations:
-  song-management.dev/source-sha: "1daf4ea3e39d17b103aef6d4290ed5881c33f121"
+  song-management.dev/source-sha: "3bd106cb801cdac19c694ea91d752db47e83d6d0"
 images:
-- digest: sha256:3011ad0adbbed5dad6b30890ecccc98caded82be6b99ba4de9af956695b88f9b
+- digest: sha256:2e375add18434a4d44c313281593d57f42184ec0f02ad23c006f8105661ad836
   name: song-api
   newName: hub.54.156.15.26.nip.io/lab/song-management
 configMapGenerator:
