@@ -1,0 +1,43 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: song-api-alerts
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: song-management
+    app.kubernetes.io/component: alerting
+spec:
+  groups:
+    - name: song-api.rules
+      rules:
+        - alert: FastAPIReplicasUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="song-management", deployment="song-api"} < 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "FastAPI Deployment song-api has no available replicas"
+            description: "Deployment song-api in namespace song-management has 0 available replicas for more than 1 minute."
+        - alert: FastAPIHighHttp5xxRate
+          expr: >-
+            (
+              sum(rate(http_requests_total{namespace="song-management", status=~"5.."}[5m]))
+              /
+              sum(rate(http_requests_total{namespace="song-management"}[5m]))
+            ) * 100 > 10
+            and
+            sum(rate(http_requests_total{namespace="song-management"}[5m])) > 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "FastAPI HTTP 5xx error rate exceeds 10%"
+            description: "More than 10% of HTTP requests to song-api in namespace song-management returned 5xx over the last 5 minutes."
+        - alert: AlertTesterServiceDown
+          expr: kube_deployment_status_replicas_available{namespace="monitoring", deployment="alert-tester"} < 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Alert-Tester deployment is unavailable"
+            description: "Deployment alert-tester in namespace monitoring has 0 available replicas for more than 1 minute."

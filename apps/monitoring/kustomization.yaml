@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - servicemonitor-song-api.yaml
+  - prometheusrule-song-api.yaml
+  - alert-tester.yaml
+  # Uncomment after sealing Slack Webhook URL locally with kubeseal:
+  - sealed-secrets/alertmanager-slack-webhook.yaml
+configMapGenerator:
+  - name: song-api-grafana-dashboard
+    namespace: monitoring
+    files:
+      - song-api-dashboard.json=dashboards/song-api-dashboard.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"
