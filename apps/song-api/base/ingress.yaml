@@ -34,3 +34,10 @@ spec:
                 name: song-api
                 port:
                   name: http
+          - path: /version
+            pathType: Prefix
+            backend:
+              service:
+                name: song-api
+                port:
+                  name: http
